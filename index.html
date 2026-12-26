@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>ممثلية الهيأة العامة لمراقبة تخصيص الواردات الاتحادية في محافظة ذي قار</title>
+  <style>
+    :root {
+      --bg: #070d19; --panel: #0f1b2d; --card: #132238; --line: #233856;
+      --text: #f8fafc; --muted: #9fb0c7; --teal: #0d9488; --blue: #2563eb;
+      --purple: #7c3aed; --amber: #d97706; --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
+    .flag-bar { height: 10px; display: grid; grid-template-rows: 1fr 1fr 1fr; }
+    .flag-red { background: #ce1126; }
+    .flag-white { background: #ffffff; color: #007a3d; font-size: 8px; display: grid; place-items: center; font-weight: 900; line-height: 1; }
+    .flag-black { background: #000000; }
+    .topbar { background: linear-gradient(135deg, #0b192c, #0f4c5c 55%, #1e3a8a); border-bottom: 1px solid var(--line); padding: 16px; }
+    .container { max-width: 1260px; margin: 0 auto; padding: 14px; }
+    .brand { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .eagle { width: 54px; height: 54px; border-radius: 14px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); display: grid; place-items: center; font-size: 28px; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    .sub { color: #dbeafe; font-size: 0.88rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button, input, select, textarea { font-family: inherit; border-radius: 9px; border: 1px solid var(--line); padding: 8px 11px; font-size: 0.88rem; color: var(--text); background: var(--card); }
+    button { cursor: pointer; font-weight: 700; border: none; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-dark { background: #1e293b; color: #e2e8f0; border: 1px solid var(--line); }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+    .tab.active { background: var(--teal); color: #fff; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin: 12px 0; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .kpi { font-size: 1.35rem; font-weight: 800; color: #5eead4; display: block; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 12px; overflow: hidden; }
+    th, td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: right; font-size: 0.85rem; }
+    th { background: #162842; color: #cbd5e1; }
+    tfoot td { background: #0c1626; font-weight: 800; color: #5eead4; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 0.75rem; display: inline-block; }
+    .ok { background: rgba(13,148,136,0.2); color: #5eead4; }
+    .wait { background: rgba(217,119,6,0.22); color: #fcd34d; }
+    .over { background: rgba(220,38,38,0.25); color: #fca5a5; }
+    .hidden { display: none; }
+    .toast { margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: #10243e; color: #bae6fd; font-size: 0.88rem; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 60; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 740px; max-height: 88vh; overflow: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    @media print {
+      .topbar .actions, .tabs, .controls, .no-print, .modal-backdrop { display: none !important; }
+      body { background: #fff; color: #000; }
+      table, th, td, .card { background: #fff; color: #000; border-color: #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="flag-bar">
+    <div class="flag-red"></div>
+    <div class="flag-white">الله أكبر</div>
+    <div class="flag-black"></div>
+  </div>
+  <div class="topbar">
+    <div class="container">
+      <div class="brand">
+        <div class="eagle" title="شعار النسر العراقي">🦅</div>
+        <div>
+          <h1>ممثلية الهيأة العامة لمراقبة تخصيص الواردات الاتحادية في محافظة ذي قار</h1>
+          <div class="sub">نظام التدقيق المالي الموحّد (33 دائرة) • مجاميع تلقائية • حفظ تلقائي • معاينة وطباعة</div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn-teal" onclick="exportCSV()">📤 تصدير CSV</button>
+        <button class="btn-blue" onclick="exportJSON()">💾 نسخة JSON</button>
+        <button class="btn-purple" onclick="openModal('report')">📑 تقرير المتأخرات والتجاوز</button>
+        <button class="btn-amber" onclick="archiveNow()">🗄️ أرشفة الآن</button>
+        <button class="btn-dark" onclick="window.print()">🖨️ معاينة وطباعة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="tabs">
+      <button id="tab-home" class="tab btn-dark active" onclick="switchTab('home')">📊 الرئيسية</button>
+      <button id="tab-table" class="tab btn-dark" onclick="switchTab('table')">📋 الجدول الموحّد (33)</button>
+      <button id="tab-reports" class="tab btn-dark" onclick="switchTab('reports')">🚨 المتأخرات وتجاوز التخصيص</button>
+      <button id="tab-archive" class="tab btn-dark" onclick="switchTab('archive')">🗂️ سجل الأرشفة</button>
+    </div>
+
+    <section id="sec-home">
+      <div class="grid-4">
+        <div class="card"><span>إجمالي الدوائر</span><span class="kpi" id="kTotal">33</span></div>
+        <div class="card"><span>إجمالي التخصيص</span><span class="kpi" id="kAlloc">0</span></div>
+        <div class="card"><span>إجمالي المصروفات</span><span class="kpi" id="kSpent">0</span></div>
+        <div class="card"><span>إجمالي الإيرادات</span><span class="kpi" id="kRev">0</span></div>
+      </div>
+      <div class="grid-4">
+        <div class="card"><span>مدقق</span><span class="kpi" id="kDone">0</span></div>
+        <div class="card"><span>قيد المراجعة / متأخر</span><span class="kpi" id="kWait">0</span></div>
+        <div class="card"><span>تجاوز التخصيص</span><span class="kpi" id="kOver">0</span></div>
+        <div class="card"><span>عدد الأرشيفات</span><span class="kpi" id="kArch">0</span></div>
+      </div>
+    </section>
+
+    <section id="sec-table" class="hidden">
+      <div class="actions controls" style="margin-bottom:10px;">
+        <input id="searchInput" type="search" placeholder="ابحث باسم الدائرة أو القطاع..." oninput="renderTable()" style="flex:1;min-width:200px;" />
+        <select id="statusFilter" onchange="renderTable()">
+          <option value="all">كل الحالات</option>
+          <option value="مدقق">مدقق</option>
+          <option value="قيد المراجعة">قيد المراجعة</option>
+          <option value="متأخر">متأخر</option>
+        </select>
+        <button class="btn-teal" onclick="addUnit()">+ إضافة دائرة</button>
+        <button class="btn-red" onclick="resetUnits()">إعادة ضبط</button>
+      </div>
+      <div style="overflow:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th><th>الدائرة / الجهة</th><th>القطاع</th><th>التخصيص</th><th>المصروف</th><th>الشهر السابق</th><th>الإيراد</th><th>الحالة</th><th>تاريخ/وقت الإدخال</th><th>ملاحظات</th><th class="no-print">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="unitsBody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">المجموع الكلي</td>
+              <td id="sumAlloc">0</td>
+              <td id="sumSpent">0</td>
+              <td id="sumPrev">0</td>
+              <td id="sumRev">0</td>
+              <td colspan="4"></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section id="sec-reports" class="hidden">
+      <div class="card" style="margin-bottom:12px;">
+        <h3 style="margin-top:0;">الدوائر المتأخرة عن إرسال البيانات</h3>
+        <div id="lateList"></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0;">الدوائر التي تجاوزت التخصيص ومقارنتها بالشهر السابق</h3>
+        <div id="overList"></div>
+      </div>
+    </section>
+
+    <section id="sec-archive" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">سجل الأرشفة</h3>
+        <div id="archiveList"></div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast">جاهز — يتم الحفظ التلقائي محلياً.</div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle">تقرير</strong>
+        <button class="btn-dark" onclick="closeModal()">إغلاق</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = "dhiqar_federal_units_v1";
+    const ARCH_KEY = "dhiqar_federal_arch_v1";
+    const SECTORS = ["الناصرية", "الرفاعي", "الشطرة", "سوق الشيوخ", "البطحاء", "قلعة سكر"];
+    const NAMES = [
+      "ديوان محافظة ذي قار","مديرية تربية ذي قار","دائرة صحة ذي قار","بلدية الناصرية","مديرية ماء ذي قار",
+      "مديرية مجاري ذي قار","مديرية كهرباء ذي قار","مديرية زراعة ذي قار","مديرية طرق وجسور ذي قار","مديرية التخطيط والمتابعة",
+      "قائمقامية الشطرة","بلدية الشطرة","قائمقامية الرفاعي","بلدية الرفاعي","قائمقامية سوق الشيوخ",
+      "بلدية سوق الشيوخ","قائمقامية قلعة سكر","بلدية قلعة سكر","ناحية البطحاء","مديرية التسجيل العقاري",
+      "مديرية المرور","مديرية الدفاع المدني","مديرية العمل والشؤون الاجتماعية","مديرية الشباب والرياضة","مديرية البيئة",
+      "مديرية الموارد المائية","مديرية الاتصالات والبريد","مديرية الاستثمار","مديرية السياحة والآثار","مديرية الرعاية الاجتماعية",
+      "دائرة متفرقة — 31","دائرة متفرقة — 32","دائرة متفرقة — 33"
+    ];
+    let units = [];
+    let archives = [];
+
+    function nowStr() { return new Date().toLocaleString("ar-IQ"); }
+    function num(v) { const n = Number(v); return Number.isFinite(n) ? n : 0; }
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
+    function setToast(m) { document.getElementById("toast").textContent = m; }
+
+    function seedUnits() {
+      return NAMES.map((name, i) => ({
+        id: i + 1, name, sector: SECTORS[i % SECTORS.length],
+        alloc: 0, spent: 0, prevSpent: 0, rev: 0,
+        status: i % 4 === 0 ? "مدقق" : (i % 5 === 0 ? "متأخر" : "قيد المراجعة"),
+        timestamp: nowStr(), note: ""
+      }));
+    }
+
+    function loadAll() {
+      archives = JSON.parse(localStorage.getItem(ARCH_KEY) || "[]");
+      const saved = JSON.parse(localStorage.getItem(DB_KEY) || "null");
+      units = Array.isArray(saved) && saved.length ? saved : seedUnits();
+      saveAll("تم تحميل البيانات.");
+    }
+
+    function saveAll(msg) {
+      localStorage.setItem(DB_KEY, JSON.stringify(units));
+      localStorage.setItem(ARCH_KEY, JSON.stringify(archives));
+      renderKPIs();
+      if (msg) setToast(msg + " — " + nowStr());
+    }
+
+    function switchTab(t) {
+      ["home","table","reports","archive"].forEach(x => {
+        document.getElementById("sec-" + x).classList.toggle("hidden", x !== t);
+        document.getElementById("tab-" + x).classList.toggle("active", x === t);
+      });
+      if (t === "table") renderTable();
+      if (t === "reports") renderReports();
+      if (t === "archive") renderArchives();
+    }
+
+    function renderKPIs() {
+      const alloc = units.reduce((s,u)=>s+num(u.alloc),0);
+      const spent = units.reduce((s,u)=>s+num(u.spent),0);
+      const rev = units.reduce((s,u)=>s+num(u.rev),0);
+      const done = units.filter(u=>u.status==="مدقق").length;
+      const wait = units.filter(u=>u.status!=="مدقق").length;
+      const over = units.filter(u=>num(u.alloc)>0 && num(u.spent)>num(u.alloc)).length;
+      document.getElementById("kTotal").textContent = units.length;
+      document.getElementById("kAlloc").textContent = alloc.toLocaleString();
+      document.getElementById("kSpent").textContent = spent.toLocaleString();
+      document.getElementById("kRev").textContent = rev.toLocaleString();
+      document.getElementById("kDone").textContent = done;
+      document.getElementById("kWait").textContent = wait;
+      document.getElementById("kOver").textContent = over;
+      document.getElementById("kArch").textContent = archives.length;
+    }
+
+    function renderTable() {
+      const q = (document.getElementById("searchInput").value || "").trim();
+      const st = document.getElementById("statusFilter").value;
+      const list = units.filter(u =>
+        (!q || u.name.includes(q) || u.sector.includes(q) || (u.note||"").includes(q)) &&
+        (st === "all" || u.status === st)
+      );
+      document.getElementById("unitsBody").innerHTML = list.map(u => {
+        const isOver = num(u.alloc) > 0 && num(u.spent) > num(u.alloc);
+        const badgeClass = isOver ? "over" : (u.status === "مدقق" ? "ok" : "wait");
+        return `<tr>
+          <td>${u.id}</td>
+          <td><input value="${esc(u.name)}" onchange="upd(${u.id},'name',this.value)" style="width:180px;"></td>
+          <td><select onchange="upd(${u.id},'sector',this.value)">${SECTORS.map(s=>`<option ${u.sector===s?"selected":""}>${s}</option>`).join("")}</select></td>
+          <td><input type="number" value="${num(u.alloc)}" onchange="upd(${u.id},'alloc',num(this.value))" style="width:95px;"></td>
+          <td><input type="number" value="${num(u.spent)}" onchange="upd(${u.id},'spent',num(this.value))" style="width:95px;"></td>
+          <td><input type="number" value="${num(u.prevSpent)}" onchange="upd(${u.id},'prevSpent',num(this.value))" style="width:95px;"></td>
+          <td><input type="number" value="${num(u.rev)}" onchange="upd(${u.id},'rev',num(this.value))" style="width:95px;"></td>
+          <td>
+            <select onchange="upd(${u.id},'status',this.value)">
+              ${["مدقق","قيد المراجعة","متأخر"].map(s=>`<option ${u.status===s?"selected":""}>${s}</option>`).join("")}
+            </select>
+            <span class="badge ${badgeClass}">${isOver ? "تجاوز" : u.status}</span>
+          </td>
+          <td><input value="${esc(u.timestamp)}" onchange="upd(${u.id},'timestamp',this.value,false)" style="width:140px;"></td>
+          <td><input value="${esc(u.note)}" onchange="upd(${u.id},'note',this.value,false)" style="width:130px;"></td>
+          <td class="no-print"><button class="btn-red" onclick="delUnit(${u.id})">حذف</button></td>
+        </tr>`;
+      }).join("");
+      document.getElementById("sumAlloc").textContent = list.reduce((s,u)=>s+num(u.alloc),0).toLocaleString();
+      document.getElementById("sumSpent").textContent = list.reduce((s,u)=>s+num(u.spent),0).toLocaleString();
+      document.getElementById("sumPrev").textContent = list.reduce((s,u)=>s+num(u.prevSpent),0).toLocaleString();
+      document.getElementById("sumRev").textContent = list.reduce((s,u)=>s+num(u.rev),0).toLocaleString();
+    }
+
+    function upd(id, field, val, touchTime = true) {
+      const r = units.find(u => u.id === id);
+      if (!r) return;
+      r[field] = val;
+      if (touchTime && field !== "timestamp") r.timestamp = nowStr();
+      saveAll("تم الحفظ التلقائي للدائرة #" + id);
+      if (document.getElementById("sec-table").classList.contains("hidden") === false) renderTable();
+    }
+
+    function addUnit() {
+      const nextId = units.reduce((m,u)=>Math.max(m,u.id),0) + 1;
+      units.push({ id: nextId, name: "دائرة جديدة — " + nextId, sector: "الناصرية", alloc:0, spent:0, prevSpent:0, rev:0, status:"قيد المراجعة", timestamp:nowStr(), note:"" });
+      saveAll("تمت إضافة دائرة #" + nextId); renderTable();
+    }
+    function delUnit(id) { units = units.filter(u=>u.id!==id); saveAll("تم حذف الدائرة #" + id); renderTable(); }
+    function resetUnits() { localStorage.removeItem(DB_KEY); loadAll(); renderTable(); }
+
+    function renderReports() {
+      const late = units.filter(u => u.status === "متأخر");
+      document.getElementById("lateList").innerHTML = late.length
+        ? late.map(u => `<div>• #${u.id} ${esc(u.name)} (${u.sector}) — آخر تحديث: ${esc(u.timestamp)}</div>`).join("")
+        : "<div>لا توجد دوائر متأخرة حالياً.</div>";
+      const over = units.filter(u => num(u.alloc) > 0 && num(u.spent) > num(u.alloc));
+      document.getElementById("overList").innerHTML = over.length
+        ? over.map(u => {
+            const diffPrev = num(u.spent) - num(u.prevSpent);
+            return `<div>• #${u.id} ${esc(u.name)}: التخصيص ${num(u.alloc).toLocaleString()} | المصروف ${num(u.spent).toLocaleString()} | الفرق عن الشهر السابق: ${diffPrev.toLocaleString()}</div>`;
+          }).join("")
+        : "<div>لا توجد دوائر متجاوزة للتخصيص حالياً.</div>";
+    }
+
+    function archiveNow() {
+      archives.unshift({ time: nowStr(), total: units.length, done: units.filter(u=>u.status==="مدقق").length });
+      saveAll("تمت الأرشفة"); renderArchives();
+    }
+    function renderArchives() {
+      const el = document.getElementById("archiveList");
+      el.innerHTML = archives.length ? archives.map((a,i)=>`<div>${i+1}. ${a.time} — مدقق: ${a.done}/${a.total}</div>`).join("") : "لا توجد أرشيفات بعد.";
+    }
+
+    function downloadFile(content, name, type) {
+      const b = new Blob([content], { type }); const u = URL.createObjectURL(b);
+      const a = document.createElement("a"); a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+    }
+    function exportCSV() {
+      const lines = ["#,الدائرة,القطاع,التخصيص,المصروف,الشهر السابق,الإيراد,الحالة,التاريخ,الملاحظات"].concat(
+        units.map(u=>[u.id,`"${esc(u.name)}"`,u.sector,num(u.alloc),num(u.spent),num(u.prevSpent),num(u.rev),u.status,`"${esc(u.timestamp)}"`,`"${esc(u.note)}"`].join(","))
+      );
+      downloadFile("\uFEFF" + lines.join("\n"), "dhiqar_federal_audit.csv", "text/csv;charset=utf-8;");
+    }
+    function exportJSON() { downloadFile(JSON.stringify({ exportedAt: new Date().toISOString(), units, archives }, null, 2), "dhiqar_federal_backup.json", "application/json"); }
+
+    function openModal(type) {
+      renderReports();
+      document.getElementById("modalTitle").textContent = "ملخص المتأخرات وتجاوز التخصيص";
+      document.getElementById("modalBody").innerHTML =
+        `<h4>المتأخرات</h4>${document.getElementById("lateList").innerHTML}<h4>تجاوز التخصيص</h4>${document.getElementById("overList").innerHTML}`;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+    function closeModal() { document.getElementById("modalBackdrop").classList.remove("open"); }
+
+    loadAll();
+  </script>
+</body>
+</html>
